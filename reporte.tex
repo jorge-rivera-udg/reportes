@@ -1,0 +1,68 @@
+\documentclass[12pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[top=2cm, left=3cm, right=2cm, bottom=2cm]{geometry}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{csquotes}
+\usepackage{parskip}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{lmodern}
+
+\usepackage[backend=biber,style=apa]{biblatex}
+\addbibresource{referencias.bib} % Reemplaza con el nombre de tu archivo .bib
+\DeclareLanguageMapping{spanish}{spanish-apa} % Opcional, para español
+
+\setlength{\parskip}{1em}
+
+\graphicspath{{vbox/}}
+\renewcommand{\rmdefault}{lmss}
+
+
+\begin{document}
+    \begin{titlepage}
+        \vspace*{\fill}
+        \begin{center}
+            \LARGE \textbf{Title\\2nd title line}\\[2cm]
+            \Large 
+            Alumno: Jorge Rivera Andrade\\
+            \textit{jorge.rivera4282@alumnos.udg.mx}\\
+            Docente: Nombre docente\\[2cm]
+            Fecha: \today
+        \end{center}
+        \vspace*{\fill}
+    \end{titlepage}
+    \newpage
+    \tableofcontents
+    \newpage
+
+    \section{Section 1}
+    \paragraph{}
+    \clearpage
+
+    \section{Section 2}
+    \paragraph{} 
+    \clearpage
+
+    Ver figura ~\ref{fig:diagrama_clases}
+
+    \begin{figure}[!ht]
+        \begin{center}
+            \includegraphics[width=0.7\textwidth]{images/diagrama-clases}
+            \vspace{0.1cm}
+            \caption{Diagrama de clases}
+            \label{fig:diagrama_clases}
+        \end{center}
+    \end{figure}
+    \clearpage
+
+    \section{Section 3}
+    \paragraph{} 
+    \clearpage
+
+    \section{Referencias}
+    \printbibliography
+
+\end{document}
