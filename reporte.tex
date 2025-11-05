@@ -25,12 +25,12 @@
     \begin{titlepage}
         \vspace*{\fill}
         \begin{center}
-            \LARGE \textbf{Title\\2nd title line}\\[2cm]
+            \LARGE \textbf{Centro Universitario Tonal\'a\\Programaci\'on Orientada a Objetos\\Figuras Geom\'etricas}\\[2cm]
             \Large 
             Alumno: Jorge Rivera Andrade\\
             \textit{jorge.rivera4282@alumnos.udg.mx}\\
-            Docente: Nombre docente\\[2cm]
-            Fecha: \today
+            Docente: Rigoberto C\'ardenas Larios\\[2cm]
+            \today
         \end{center}
         \vspace*{\fill}
     \end{titlepage}
@@ -38,15 +38,49 @@
     \tableofcontents
     \newpage
 
-    \section{Section 1}
+    \section{Introducci\'on}
+    \paragraph{} La programación orientada a objetos (POO) es un paradigma de desarrollo de software que
+    permite organizar el código en torno a objetos, los cuales representan entidades del mundo real
+    y combinan tanto datos como comportamientos. Este enfoque facilita la reutilización, la escalabilidad y el
+    mantenimiento de los programas, ya que promueve principios como la abstracción, la
+    encapsulación, la herencia y el polimorfismo (~\cite{Horstmann}).
+
+    \paragraph{} El presente proyecto tiene como finalidad aplicar estos conceptos fundamentales para diseñar
+    e implementar una solución estructurada, modular y eficiente. A través de la creación de clases, objetos e
+    interacciones entre ellos, se busca resolver un problema específico, modelando sus
+    componentes de forma clara y lógica.
+
+    \paragraph{} De esta manera, este trabajo no solo refuerza la comprensión de la POO como técnica de
+    programación, sino que también demuestra cómo su aplicación contribuye al desarrollo de software
+    más organizado, flexible y cercano a la realidad que se desea representar.
+    \clearpage
+
+    \section{Desarrollo}
     \paragraph{}
+    \begin{itemize}
+        \item Crea un proyecto nuevo de JAVA
+        \item Crea una interface con el nombre \emph{FiguraGeometrica}, con los métodos \emph{calcularArea} y \emph{calcularPerimetro}.
+        \item Crea una clase con el nombre \emph{Triangulo}, la cual deberá de implementar la interface \emph{FiguraGeometrica}.
+        \item Crea una clase con el nombre \emph{Circulo}, la cual deberá de implementar la interface \emph{FiguraGeometrica}.
+        \item Crea una clase con el nombre \emph{Cuadrado}, la cual deberá implementar la interface \emph{FiguraGeometrica}.
+        \item Crea una clase con el nombre \emph{Elipse}, la cual deberá de implementar la interface \emph{FiguraGeometrica}.
+        \item Crea una clase que contenga un método main, y muestre el siguiente menú:
+        \begin{enumerate}
+            \item Triangulo
+            \item Circulo
+            \item Cuadrado
+            \item Elipse
+        \end{enumerate}
+        \item Al seleccionar una opción, debe de solicitar las medidas de la figura seleccionada y deberá calcular y mostrar el área y el perímetro.
+    \end{itemize}
     \clearpage
 
-    \section{Section 2}
-    \paragraph{} 
-    \clearpage
-
-    Ver figura ~\ref{fig:diagrama_clases}
+    \subsection{Diagrama}
+    \paragraph{} A continuación se presenta el diagrama de clases del proyecto, una vez más, tenemos una interfaz FiguraGeometrica,
+    clases Triangulo, Circulo, Cuadrado y Elipse, las cuales van a implementar dicha interfaz para sus 2 metodos de c\'alculo de
+    area y perimetro, \'estos 5 archivos son los principales, junto con la clase de pruebas que nos va a mostrar el men\'u que se
+    pidi\'o en las intrucciones. Utilizamos la ya conocida clase de utiler\'ia ScannerUtil que nos va a servir para obtener los
+    valores del teclado ya con sus apropiados manejos de excepciones. Ver figura ~\ref{fig:diagrama_clases}
 
     \begin{figure}[!ht]
         \begin{center}
@@ -58,8 +92,355 @@
     \end{figure}
     \clearpage
 
-    \section{Section 3}
-    \paragraph{} 
+    \subsection{C\'odigo}
+    \subsubsection{FiguraGeometrica.java}
+    \begin{verbatim}
+package figuras;
+
+/**
+ * Created by jra on Mon, Nov 3 2025 at 21:34
+ * for project FigurasGeometricas using IntelliJ IDEA
+ * as part of package: figuras
+ */
+public interface FiguraGeometrica {
+    public double calcularArea();
+    public double calcularPerimetro();
+}
+    \end{verbatim}
+    \clearpage
+
+    \subsubsection{Triangulo.java}
+    \begin{verbatim}
+package figuras;
+
+/**
+ * Created by jra on Mon, Nov 3 2025 at 21:34
+ * for project FigurasGeometricas using IntelliJ IDEA
+ * as part of package: figuras
+ */
+public class Triangulo implements FiguraGeometrica {
+    private double base;
+    private double altura;
+
+    public Triangulo(double base, double altura) {
+        this.base = base;
+        this.altura = altura;
+    }
+
+    @Override
+    public double calcularArea() {
+        return base*altura/2;
+    }
+
+    @Override
+    public double calcularPerimetro() {
+        return base+(altura*2);
+    }
+}
+    \end{verbatim}
+    \clearpage
+
+    \subsubsection{Cuadrado.java}
+    \begin{verbatim}
+package figuras;
+
+/**
+ * Created by jra on Mon, Nov 3 2025 at 21:34
+ * for project FigurasGeometricas using IntelliJ IDEA
+ * as part of package: figuras
+ */
+public class Cuadrado implements FiguraGeometrica {
+
+    private double lado;
+
+    public Cuadrado(double lado) {
+        this.lado = lado;
+    }
+
+    @Override
+    public double calcularArea() {
+        return lado*lado;
+    }
+
+    @Override
+    public double calcularPerimetro() {
+        return 4*lado;
+    }
+}
+    \end{verbatim}
+    \clearpage
+
+    \subsubsection{Circulo.java}
+    \begin{verbatim}
+package figuras;
+
+/**
+ * Created by jra on Mon, Nov 3 2025 at 21:34
+ * for project FigurasGeometricas using IntelliJ IDEA
+ * as part of package: figuras
+ */
+public class Circulo implements FiguraGeometrica{
+
+    private double radio;
+
+    public Circulo( double radio ){
+        this.radio = radio;
+    }
+
+    @Override
+    public double calcularArea() {
+        return Math.PI*radio*radio;
+    }
+
+    @Override
+    public double calcularPerimetro() {
+        return 2*radio*Math.PI;
+    }
+}
+    \end{verbatim}
+    \clearpage
+
+    \subsubsection{Elipse.java}
+    \begin{verbatim}
+package figuras;
+
+/**
+ * Created by jra on Mon, Nov 3 2025 at 21:34
+ * for project FigurasGeometricas using IntelliJ IDEA
+ * as part of package: figuras
+ */
+public class Elipse implements FiguraGeometrica{
+    private double a;
+    private double b;
+
+    public Elipse(double a, double b) {
+        this.a = a;
+        this.b = b;
+    }
+
+    @Override
+    public double calcularArea() {
+        return Math.PI*a*b;
+    }
+
+    @Override
+    public double calcularPerimetro() {
+        return 2*Math.PI*Math.sqrt((Math.pow(a,2)+Math.pow(b,2))/2);
+    }
+}
+    \end{verbatim}
+    \clearpage
+
+    \subsubsection{TestFigurasGeometricas.java}
+    \begin{verbatim}
+package pruebas;
+
+import figuras.Circulo;
+import figuras.Cuadrado;
+import figuras.Elipse;
+import figuras.Triangulo;
+import utils.ScannerUtil;
+
+/**
+ * Created by jra on Mon, Nov 3 2025 at 21:34
+ * for project FigurasGeometricas using IntelliJ IDEA
+ * as part of package: pruebas
+ */
+public class TestFigurasGeometricas {
+    static int opcion = 0;
+    static Triangulo t;
+    static Cuadrado c;
+    static Circulo cir;
+    static Elipse e;
+    static ScannerUtil su = new ScannerUtil();
+
+    public static void main(String[] args) {
+        do {
+            opcion = menu();
+            switch (opcion) {
+                case 0:
+                    imprimeResultado("Programa terminado\n",0);
+                    System.exit(0);
+                case 1:
+                    t = nuevoTriangulo();
+                    imprimeResultado(
+                            "El area del triangulo es: %.2f\n",
+                            t.calcularArea());
+                    imprimeResultado(
+                            "El perimCirculoetro del triangulo es: %.2f\n",
+                            t.calcularPerimetro());
+                    break;
+                case 2:
+                    cir = nuevoCirculo();
+                    imprimeResultado(
+                            "El area del circulo es: %.2f\n",
+                            cir.calcularArea());
+                    imprimeResultado(
+                            "El perimetro del circulo es: %.2f\n",
+                            cir.calcularPerimetro());
+                    break;
+                case 3:
+                    c = nuevoCuadrado();
+                    imprimeResultado(
+                            "El area del cuadrado es: %.2f\n",
+                            c.calcularArea());
+                    imprimeResultado(
+                            "El perimetro del cuadrado es: %.2f\n",
+                            c.calcularPerimetro());
+                    break;
+                case 4:
+                    e = nuevoElipse();
+                    imprimeResultado(
+                            "El area de la elipse es: %.2f\n",
+                            e.calcularArea());
+                    imprimeResultado(
+                            "El perimetro de la elipse es: %.2f\n",
+                            e.calcularPerimetro());
+                    break;
+                default:
+                    imprimeResultado("Opcion invalida\n",0);
+            }
+        } while (opcion != 0);
+    }
+
+    private static void imprimeResultado(String mensaje, double valor) {
+        System.out.printf(mensaje, valor);
+    }
+
+    private static Triangulo nuevoTriangulo(){
+        return new Triangulo(
+                su.obtenerDoble("Proporcione la base: "),
+                su.obtenerDoble("Proporcione la altura: ")
+        );
+    }
+
+    private static Cuadrado nuevoCuadrado(){
+        return new Cuadrado(
+                su.obtenerDoble("Proporcione medida de lado: ")
+        );
+    }
+
+    private static Circulo nuevoCirculo(){
+        return new Circulo(
+                su.obtenerDoble("Proporcione el radio: ")
+        );
+    }
+
+    private static Elipse nuevoElipse(){
+        return new Elipse(
+                su.obtenerDoble("Proporcione medida del eje mayor: "),
+                su.obtenerDoble("Proporcione medida del eje menor: ")
+        );
+    }
+
+    static int menu() {
+        System.out.println("=======================");
+        System.out.println(" 1. Triangulo ");
+        System.out.println(" 2. Circulo ");
+        System.out.println(" 3. Cuadrado ");
+        System.out.println(" 4. Elipse ");
+        System.out.println(" 0. Salir ");
+        System.out.println("=======================");
+        return su.obtenerEntero("Seleccione una opcion: ");
+    }
+}
+    \end{verbatim}
+    \clearpage
+
+    \subsection{Pruebas}
+    \paragraph{} Men\'u principal. Ver figura ~\ref{fig:fg-00}
+
+    \begin{figure}[!ht]
+        \begin{center}
+            \includegraphics[width=0.4\textwidth]{images/FG-00-menu}
+            \vspace{0.1cm}
+            \caption{Men\'u principal}
+            \label{fig:fg-00}
+        \end{center}
+    \end{figure}
+
+    \paragraph{} Selecci\'on tri\'angulo toma de medidas y resultados. Ver figura ~\ref{fig:fg-01}
+
+    \begin{figure}[!ht]
+        \begin{center}
+            \includegraphics[width=0.4\textwidth]{images/FG-01-triangulo}
+            \vspace{0.1cm}
+            \caption{Selecci\'on tri\'angulo}
+            \label{fig:fg-01}
+        \end{center}
+    \end{figure}
+
+    \paragraph{} Selecci\'on circulo toma de medidas y resultados. Ver figura ~\ref{fig:fg-02}
+
+    \begin{figure}[!ht]
+        \begin{center}
+            \includegraphics[width=0.4\textwidth]{images/FG-02-circulo}
+            \vspace{0.1cm}
+            \caption{Selecci\'on circulo}
+            \label{fig:fg-02}
+        \end{center}
+    \end{figure}
+
+    \paragraph{} Selecci\'on cuadrado toma de medidas y resultados. Ver figura ~\ref{fig:fg-03}
+
+    \begin{figure}[!ht]
+        \begin{center}
+            \includegraphics[width=0.4\textwidth]{images/FG-03-cuadrado}
+            \vspace{0.1cm}
+            \caption{Selecci\'on cuadrado}
+            \label{fig:fg-03}
+        \end{center}
+    \end{figure}
+
+    \paragraph{} Selecci\'on elipse toma de medidas y resultados. Ver figura ~\ref{fig:fg-04}
+
+    \begin{figure}[!ht]
+        \begin{center}
+            \includegraphics[width=0.4\textwidth]{images/FG-04-elipse}
+            \vspace{0.1cm}
+            \caption{Selecci\'on elipse}
+            \label{fig:fg-04}
+        \end{center}
+    \end{figure}
+
+    \paragraph{} Selecci\'on inv\'alida. Ver figura ~\ref{fig:fg-05}
+
+    \begin{figure}[!ht]
+        \begin{center}
+            \includegraphics[width=0.4\textwidth]{images/FG-05-invalida}
+            \vspace{0.1cm}
+            \caption{Selecci\'on inv\'alida}
+            \label{fig:fg-05}
+        \end{center}
+    \end{figure}
+
+    \paragraph{} Fin del programa. Ver figura ~\ref{fig:fg-06}
+
+    \begin{figure}[!ht]
+        \begin{center}
+            \includegraphics[width=0.4\textwidth]{images/FG-06-fin}
+            \vspace{0.1cm}
+            \caption{Fin de programa}
+            \label{fig:fg-06}
+        \end{center}
+    \end{figure}
+    \clearpage
+
+    \section{Conclusi\'on}
+    \paragraph{} El desarrollo de este proyecto permitió afianzar los conocimientos teóricos y prácticos sobre los principios
+    de la programación orientada a objetos (POO), haciendo especial énfasis en la utilización de interfaces como herramienta
+    para definir comportamientos comunes entre distintas clases. Mediante la creación de una interfaz que declara los métodos
+    para el cálculo del área y del perímetro, se logró aplicar los conceptos de abstracción y polimorfismo, evidenciando cómo
+    cada figura geométrica puede implementar dichos métodos de acuerdo con sus propiedades particulares.
+
+    \paragraph{} Asimismo, la implementación evidenció la relevancia de las interfaces para favorecer la modularidad, reutilización
+    y escalabilidad del código, permitiendo extender el sistema con nuevas clases sin alterar la estructura base del programa.
+    Este enfoque contribuye a la construcción de soluciones más limpias, mantenibles y orientadas a la extensión, en consonancia
+    con las buenas prácticas del desarrollo de software.
+
+    \paragraph{} En síntesis, la elaboración de este proyecto constituyó una experiencia enriquecedora que consolidó la
+    comprensión de los fundamentos de la POO y reforzó la capacidad de diseñar sistemas orientados a objetos de manera
+    estructurada, eficiente y flexible, aspectos indispensables en el ámbito de la ingeniería de software.
     \clearpage
 
     \section{Referencias}
